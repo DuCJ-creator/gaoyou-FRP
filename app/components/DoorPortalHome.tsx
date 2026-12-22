@@ -55,9 +55,12 @@ export default function DoorPortalHome() {
   return (
     <main className={`portal-home ${active !== null ? 'is-entering' : ''}`} style={transitionStyle}>
       <h1 className="sr-only">忠信雙語教案特色課程 / Signature Bi-Lingual Courses @ FRP CHHS</h1>
-      <header className="portal-mobile-title">
-        <p>忠信雙語教案特色課程</p>
+      <header className="portal-masthead">
+        <p className="portal-eyebrow">忠信學校附設初中階段 · FRP 雙語教案</p>
+        <p className="portal-title">忠信雙語教案特色課程</p>
         <span>Signature Bi-Lingual Courses @ FRP CHHS</span>
+        <div className="portal-rule" aria-hidden="true"><i /></div>
+        <p className="portal-subtitle">五種探索，打開學習的五扇門</p>
       </header>
 
       <section className="portal-scene" aria-label="選擇一扇門進入特色課程 / Choose a door to enter a signature course">
