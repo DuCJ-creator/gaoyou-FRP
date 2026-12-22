@@ -57,8 +57,6 @@ export default function DoorPortalHome() {
       <h1 className="sr-only">忠信雙語教案特色課程 / Signature Bi-Lingual Courses @ FRP CHHS</h1>
       <header className="portal-masthead">
         <p className="portal-eyebrow">忠信學校附設初中階段 · FRP 雙語教案</p>
-        <p className="portal-title">忠信雙語教案特色課程</p>
-        <span>Signature Bi-Lingual Courses @ FRP CHHS</span>
         <div className="portal-rule" aria-hidden="true"><i /></div>
         <p className="portal-subtitle">五種探索，打開學習的五扇門</p>
       </header>
