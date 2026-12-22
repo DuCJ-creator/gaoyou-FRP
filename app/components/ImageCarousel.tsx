@@ -55,6 +55,16 @@ export default function ImageCarousel({ slides, title }: { slides: GalleryImage[
           <button type="button" onClick={() => goTo(current + 1)} aria-label="下一張圖片 / Next image">→</button>
         </div>
       )}
+      {slides.length > 1 && (
+        <div className="carousel-thumbs" aria-label="圖片縮圖 / Image thumbnails">
+          {slides.map((item, itemIndex) => (
+            <button key={item.url} type="button" className={itemIndex === index ? 'active' : ''} onClick={() => goTo(itemIndex)} aria-label={`第 ${itemIndex + 1} 張 / Image ${itemIndex + 1}: ${item.name}`} aria-current={itemIndex === index}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.url} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

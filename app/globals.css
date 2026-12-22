@@ -244,3 +244,203 @@ button { font: inherit; }
   * { scroll-behavior: auto !important; transition: none !important; }
   .portal-artwork, .portal-light, .portal-transition { animation: none !important; }
 }
+
+/* ==========================================================================
+   Stories / World / Science: aligned with the CHHS-FRP-PBL reader design
+   (cream parchment, deep ink, academic gold frames, per-book accent).
+   Links and content are unchanged; this is presentation only.
+   ========================================================================== */
+.carousel-thumbs { display: none; }
+.simple-project.theme-stories,
+.simple-project.theme-world,
+.simple-project.theme-science {
+  --gold: #b8913f;
+  --gold-soft: #d8bc7a;
+  --parchment: #fff8e7;
+  --parchment-deep: #f3e3ba;
+  font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
+}
+.simple-project.theme-stories { --accent: #315743; --page: #f6f1e2; --text: #123b31; }
+.simple-project.theme-world { --accent: #b95d43; --page: #f9f0e4; --text: #4d241c; }
+.simple-project.theme-science { --accent: #2f7a74; --page: #f2f3e9; --text: #173b39; }
+.simple-project.theme-stories,
+.simple-project.theme-world,
+.simple-project.theme-science {
+  background:
+    radial-gradient(60% 40% at 50% -5%, color-mix(in srgb, var(--parchment-deep), transparent 25%), transparent 70%),
+    radial-gradient(45% 35% at 100% 30%, color-mix(in srgb, var(--accent), transparent 88%), transparent 70%),
+    var(--page);
+}
+.simple-project.theme-stories .simple-nav,
+.simple-project.theme-world .simple-nav,
+.simple-project.theme-science .simple-nav { border-bottom: 1px solid color-mix(in srgb, var(--gold), transparent 45%); }
+.simple-project.theme-stories .brand-mark,
+.simple-project.theme-world .brand-mark,
+.simple-project.theme-science .brand-mark { background: var(--text); color: var(--gold-soft); border: 1px solid var(--gold); }
+.simple-project.theme-stories .simple-hero,
+.simple-project.theme-world .simple-hero,
+.simple-project.theme-science .simple-hero { padding-top: 48px; }
+.simple-project.theme-stories .simple-hero > div > p,
+.simple-project.theme-world .simple-hero > div > p,
+.simple-project.theme-science .simple-hero > div > p { color: var(--gold); letter-spacing: .22em; }
+.simple-project.theme-stories .simple-hero h1,
+.simple-project.theme-world .simple-hero h1,
+.simple-project.theme-science .simple-hero h1 { font-weight: 700; letter-spacing: .04em; }
+.simple-project.theme-stories .simple-hero > div > span,
+.simple-project.theme-world .simple-hero > div > span,
+.simple-project.theme-science .simple-hero > div > span { color: var(--accent); }
+.simple-project.theme-stories .simple-intro,
+.simple-project.theme-world .simple-intro,
+.simple-project.theme-science .simple-intro { opacity: .82; }
+.simple-project.theme-stories .project-logo,
+.simple-project.theme-world .project-logo,
+.simple-project.theme-science .project-logo {
+  border: 1px solid var(--gold);
+  outline: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
+  outline-offset: 5px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--parchment), var(--parchment-deep));
+  box-shadow: 0 18px 40px rgba(51, 38, 25, .16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Gallery as a framed book plate: parchment mat, gold double frame */
+.simple-project.theme-stories .carousel-section,
+.simple-project.theme-world .carousel-section,
+.simple-project.theme-science .carousel-section {
+  width: min(860px, calc(100% - 32px));
+  border: 1px solid var(--gold);
+  outline: 1px solid color-mix(in srgb, var(--gold), transparent 60%);
+  outline-offset: 6px;
+  border-radius: 10px;
+  background: linear-gradient(170deg, var(--parchment), color-mix(in srgb, var(--parchment-deep), white 35%));
+  box-shadow: 0 24px 55px rgba(51, 38, 25, .18);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.simple-project.theme-stories .simple-section-title > p,
+.simple-project.theme-world .simple-section-title > p,
+.simple-project.theme-science .simple-section-title > p { color: var(--gold); letter-spacing: .22em; }
+.simple-project.theme-stories .carousel-stage,
+.simple-project.theme-world .carousel-stage,
+.simple-project.theme-science .carousel-stage {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--gold), transparent 35%);
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 14px 34px rgba(51, 38, 25, .18);
+}
+.simple-project.theme-stories .carousel-stage img,
+.simple-project.theme-world .carousel-stage img,
+.simple-project.theme-science .carousel-stage img { border-radius: 3px; max-height: min(72vh, 720px); }
+.simple-project.theme-stories .carousel-stage p,
+.simple-project.theme-world .carousel-stage p,
+.simple-project.theme-science .carousel-stage p {
+  left: 26px; bottom: 26px;
+  background: color-mix(in srgb, var(--text), transparent 12%);
+  color: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold), transparent 40%);
+  letter-spacing: .06em;
+}
+.simple-project.theme-stories .carousel-controls > button,
+.simple-project.theme-world .carousel-controls > button,
+.simple-project.theme-science .carousel-controls > button,
+.simple-project.theme-stories .gallery-picker > button,
+.simple-project.theme-world .gallery-picker > button,
+.simple-project.theme-science .gallery-picker > button {
+  border: 1px solid var(--gold);
+  background: var(--parchment);
+  color: var(--accent);
+  box-shadow: 0 6px 16px rgba(51, 38, 25, .14);
+}
+.simple-project.theme-stories .carousel-controls > button:hover,
+.simple-project.theme-world .carousel-controls > button:hover,
+.simple-project.theme-science .carousel-controls > button:hover,
+.simple-project.theme-stories .gallery-picker > button:hover,
+.simple-project.theme-world .gallery-picker > button:hover,
+.simple-project.theme-science .gallery-picker > button:hover { background: var(--accent); color: var(--parchment); }
+.simple-project.theme-stories .carousel-dots button,
+.simple-project.theme-world .carousel-dots button,
+.simple-project.theme-science .carousel-dots button { background: var(--accent); }
+.simple-project.theme-stories .gallery-picker select,
+.simple-project.theme-world .gallery-picker select,
+.simple-project.theme-science .gallery-picker select {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: #fffdf6;
+  font-family: inherit;
+}
+
+/* Thumbnail strip under the framed image */
+.simple-project.theme-stories .carousel-thumbs,
+.simple-project.theme-world .carousel-thumbs,
+.simple-project.theme-science .carousel-thumbs {
+  display: flex;
+  gap: 8px;
+  width: min(680px, 100%);
+  margin: 16px auto 0;
+  padding: 4px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-soft) transparent;
+}
+.simple-project.theme-stories .carousel-thumbs button,
+.simple-project.theme-world .carousel-thumbs button,
+.simple-project.theme-science .carousel-thumbs button {
+  flex: 0 0 auto;
+  width: 64px; height: 48px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
+  border-radius: 5px;
+  background: #fffdf6;
+  cursor: pointer;
+  opacity: .62;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.simple-project.theme-stories .carousel-thumbs button:hover,
+.simple-project.theme-world .carousel-thumbs button:hover,
+.simple-project.theme-science .carousel-thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+.simple-project.theme-stories .carousel-thumbs button.active,
+.simple-project.theme-world .carousel-thumbs button.active,
+.simple-project.theme-science .carousel-thumbs button.active { opacity: 1; border-color: var(--gold); outline: 2px solid var(--gold-soft); outline-offset: 1px; }
+.simple-project.theme-stories .carousel-thumbs img,
+.simple-project.theme-world .carousel-thumbs img,
+.simple-project.theme-science .carousel-thumbs img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 3px; }
+
+/* Text, embeds and links in the same parchment/gold language */
+.simple-project.theme-stories .text-section article + article,
+.simple-project.theme-world .text-section article + article,
+.simple-project.theme-science .text-section article + article { border-top: 1px solid color-mix(in srgb, var(--gold), transparent 45%); }
+.simple-project.theme-stories .text-section p,
+.simple-project.theme-world .text-section p,
+.simple-project.theme-science .text-section p { opacity: .85; }
+.simple-project.theme-stories .embed-section,
+.simple-project.theme-world .embed-section,
+.simple-project.theme-science .embed-section { background: linear-gradient(180deg, color-mix(in srgb, var(--parchment), transparent 30%), color-mix(in srgb, var(--parchment-deep), transparent 45%)); }
+.simple-project.theme-stories .embed-frame,
+.simple-project.theme-world .embed-frame,
+.simple-project.theme-science .embed-frame {
+  border: 1px solid var(--gold);
+  outline: 1px solid color-mix(in srgb, var(--gold), transparent 60%);
+  outline-offset: 5px;
+  border-radius: 8px;
+  background: #fffdf6;
+  box-shadow: 0 20px 45px rgba(51, 38, 25, .16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.simple-project.theme-stories .link-section a,
+.simple-project.theme-world .link-section a,
+.simple-project.theme-science .link-section a {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--parchment);
+  transition: background .2s ease, color .2s ease;
+}
+.simple-project.theme-stories .link-section a:hover,
+.simple-project.theme-world .link-section a:hover,
+.simple-project.theme-science .link-section a:hover { background: var(--accent); color: var(--parchment); }
+.simple-project.theme-stories .project-footer,
+.simple-project.theme-world .project-footer,
+.simple-project.theme-science .project-footer { border-top: 1px solid color-mix(in srgb, var(--gold), transparent 45%); }
