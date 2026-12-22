@@ -10,6 +10,7 @@ import coverG8 from '../assets/cover-g8.jpg';
 import coverG9 from '../assets/cover-g9.jpg';
 import logoIvocab from '../assets/logo-ivocab.png';
 import logoAiWriting from '../assets/logo-ai-writing.png';
+import logoGold from '../assets/logo-gold.png';
 
 /**
  * Editorial home page: deep-green masthead, then five arched "door" cards
@@ -67,9 +68,11 @@ export default function DoorPortalHome() {
   return (
     <main className={`portal-home ${active !== null ? 'is-entering' : ''}`}>
       <header className="portal-hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="portal-crest" src={logoGold.src} alt="忠信學校校徽" />
         <div className="portal-hero-inner">
-          <p className="portal-eyebrow">忠信學校附設初中階段 · FRP 雙語教案</p>
-          <h1 className="portal-title">忠信雙語教案特色課程</h1>
+          <p className="portal-eyebrow">忠信學校</p>
+          <h1 className="portal-title">忠信FRP雙語教案特色課程</h1>
           <p className="portal-english">Signature Bi-Lingual Courses @ FRP CHHS</p>
           <div className="portal-rule" aria-hidden="true"><i /></div>
           <p className="portal-subtitle">五種探索，打開學習的五扇門</p>

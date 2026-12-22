@@ -53,7 +53,7 @@ export default function ProjectIndex({
       <nav className="simple-nav">
         <Link className="brand" href="/">
           <span className="brand-mark">忠</span>
-          <span className="brand-copy"><b>忠信雙語教案特色課程</b><small>Signature Bi-Lingual Courses @ FRP CHHS</small></span>
+          <span className="brand-copy"><b>忠信FRP雙語教案特色課程</b><small>Signature Bi-Lingual Courses @ FRP CHHS</small></span>
         </Link>
         <Link href="/">回到五個專案 / All Projects</Link>
       </nav>

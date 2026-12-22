@@ -74,6 +74,7 @@ button { font: inherit; }
   padding: 92px 0 168px; text-align: center;
   animation: riseIn .9s ease both;
 }
+.portal-crest { position: absolute; z-index: 3; top: 34px; left: 36px; display: block; height: 62px; width: auto; filter: drop-shadow(0 4px 14px rgba(216,188,122,.35)); }
 .portal-eyebrow { margin: 0 0 26px; color: var(--gold-soft); font-size: 13px; font-weight: 700; letter-spacing: .42em; text-indent: .42em; }
 .portal-title {
   margin: 0; font-family: var(--serif); font-weight: 700;
@@ -312,6 +313,46 @@ button { font: inherit; }
 .link-section a:hover { background: var(--accent); color: var(--parchment); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 .project-footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 46px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; font-size: 14px; letter-spacing: .08em; color: var(--ink-soft); }
 
+
+/* Desktop: the whole home page on one screen, no scrolling — made to be
+   shown to fellow teachers at a glance. Masthead, five doors and footer
+   share 100svh via flex; the arch media panel absorbs the slack. */
+@media (min-width: 1025px) and (min-height: 600px) {
+  .portal-home { height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .portal-hero { flex: none; }
+  .portal-hero::before { inset: 12px; }
+  .portal-hero-inner { padding: clamp(20px, 3.4vh, 40px) 0 clamp(76px, 11vh, 104px); }
+  .portal-crest { top: clamp(24px, 3.2vh, 34px); left: clamp(26px, 2.6vw, 40px); height: clamp(52px, 7vh, 64px); }
+  .portal-eyebrow { margin-bottom: clamp(8px, 1.6vh, 16px); font-size: 12px; }
+  .portal-title { font-size: clamp(38px, 6.4vh, 62px); }
+  .portal-english { margin-top: clamp(8px, 1.6vh, 16px); font-size: clamp(17px, 2.7vh, 25px); }
+  .portal-rule { margin: clamp(14px, 2.6vh, 26px) auto clamp(10px, 1.8vh, 18px); }
+  .portal-subtitle { font-size: clamp(15px, 2.2vh, 19px); }
+  .portal-arches {
+    flex: 1; min-height: 0;
+    margin-top: clamp(-92px, -9vh, -64px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .arch-card { min-height: 0; }
+  .arch-card:hover, .arch-card:focus-visible { transform: translateY(-6px); }
+  .arch-media { flex: 1; min-height: 0; height: auto; }
+  .arch-media.has-logo { padding-bottom: 30px; }
+  .arch-media img.arch-logo { width: auto; height: min(46%, 132px); max-width: 52%; }
+  .arch-chip { bottom: 14px; }
+  /* one-screen panels are shorter: show the whole watercolour, distant,
+     instead of cropping the students away */
+  .arch-media.has-cover { background: linear-gradient(178deg, #fbf5e6, #f3e8cf); }
+  .arch-media.has-cover img { object-fit: contain; object-position: 50% 42% !important; }
+  .arch-body { flex: none; padding: clamp(14px, 2vh, 22px) 16px clamp(16px, 2.2vh, 24px); }
+  .arch-card strong { margin-top: 9px; font-size: clamp(18px, 2.5vh, 22px); line-height: 1.35; }
+  .arch-card em { margin-top: 5px; font-size: clamp(15px, 2.1vh, 19px); }
+  .arch-enter { padding-top: clamp(10px, 1.8vh, 18px); }
+  .portal-footer { flex: none; padding: clamp(12px, 2vh, 20px) 0 clamp(14px, 2.2vh, 22px); }
+  .portal-footer::before { margin-bottom: 10px; }
+  .portal-footer span { display: inline; font-size: 13.5px; }
+  .portal-footer span + span { margin: 0 0 0 18px; font-size: 12.5px; }
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -329,6 +370,7 @@ button { font: inherit; }
 }
 @media (max-width: 640px) {
   .portal-hero::before { inset: 10px; }
+  .portal-crest { top: 22px; left: 22px; height: 48px; }
   .portal-hero-inner { width: calc(100% - 44px); padding: 62px 0 128px; }
   .portal-eyebrow { letter-spacing: .24em; text-indent: .24em; font-size: 12px; line-height: 1.9; }
   .portal-title { letter-spacing: .05em; text-indent: .05em; }
