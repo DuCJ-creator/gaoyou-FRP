@@ -4,13 +4,27 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-const projects = [
-  { number: '01', title: '指尖上的「愛單字」', english: 'iVocab Online', href: '/projects/ivocab', x: 11.5, color: '#dda11f' },
-  { number: '02', title: '漫遊故事林', english: 'To Wander in Stories', href: '/projects/stories', x: 30.5, color: '#b85838' },
-  { number: '03', title: '縱覽人間世', english: 'To Explore the World', href: '/projects/world', x: 50.5, color: '#718f5f' },
-  { number: '04', title: '共舞科學園', english: 'To Dance with Science', href: '/projects/science', x: 70, color: '#287a87' },
-  { number: '05', title: '筆尖下的 AI 魔法', english: 'To Write with AI', href: '/projects/ai-writing', x: 89, color: '#303d74' },
-];
+import manifest from '../generated/projects.json';
+
+/**
+ * Project names/numbers come from each app/projects/<slug>/data.json via
+ * scripts/sync-galleries.mjs, so editing a title there updates the home
+ * page on the next build. Only the door position/colour (artwork layout)
+ * is fixed here.
+ */
+const doorDesign: Record<string, { x: number; color: string }> = {
+  ivocab: { x: 11.5, color: '#dda11f' },
+  stories: { x: 30.5, color: '#b85838' },
+  world: { x: 50.5, color: '#718f5f' },
+  science: { x: 70, color: '#287a87' },
+  'ai-writing': { x: 89, color: '#303d74' },
+};
+
+const projects = manifest.projects.map((project, index, all) => ({
+  ...project,
+  x: doorDesign[project.slug]?.x ?? ((index + 0.5) / all.length) * 100,
+  color: doorDesign[project.slug]?.color ?? '#5d6863',
+}));
 
 export default function DoorPortalHome() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';

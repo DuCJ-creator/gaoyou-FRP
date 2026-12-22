@@ -30,6 +30,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      # Push image files only: galleries are rebuilt from images/ here
+      # (build:pages runs the same sync again as a safety net).
+      - name: Sync galleries from images folder
+        run: npm run sync:galleries
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

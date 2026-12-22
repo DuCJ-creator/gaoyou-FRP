@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import GalleryBrowser from './GalleryBrowser';
 import ImageCarousel from './ImageCarousel';
+import type { Gallery } from './galleries';
 
 export type ProjectData = {
   number: string;
@@ -12,7 +14,9 @@ export type ProjectData = {
   theme: string;
   symbol: string;
   logo: { src: string; altZh: string; altEn: string };
-  galleries: { titleZh: string; titleEn: string; folder: string }[];
+  /** Optional: pin a folder to the top with a custom title. All other
+   *  folders under images/<project>/ are auto-discovered at build time. */
+  galleries?: { titleZh: string; titleEn: string; folder: string }[];
   embeds: { titleZh: string; titleEn: string; url: string }[];
   sections: { titleZh: string; titleEn: string; textZh: string; textEn: string }[];
   youtube: { titleZh: string; titleEn: string; url: string }[];
@@ -21,10 +25,25 @@ export type ProjectData = {
 
 const isSafeUrl = (url: string) => /^(https?:\/\/|\/)/.test(url);
 
-export default function ProjectIndex({ data }: { data: ProjectData }) {
+export default function ProjectIndex({
+  data,
+  galleries,
+  logoSrc: syncedLogoSrc,
+  totalProjects,
+}: {
+  data: ProjectData;
+  /** From app/generated/<project>.json, regenerated on every build. */
+  galleries: Gallery[];
+  /** Auto-detected public/logos/<project>.* file, if one exists. */
+  logoSrc?: string | null;
+  totalProjects?: number;
+}) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  const logoSrc = data.logo.src.startsWith('/') ? `${basePath}${data.logo.src}` : data.logo.src;
+  const rawLogoSrc = syncedLogoSrc || data.logo.src;
+  const logoSrc = rawLogoSrc.startsWith('/') ? `${basePath}${rawLogoSrc}` : rawLogoSrc;
   const showLogo = logoSrc && isSafeUrl(logoSrc);
+  const pinnedGalleries = galleries.filter((gallery) => gallery.pinned);
+  const autoGalleries = galleries.filter((gallery) => !gallery.pinned);
 
   return (
     <main className={`simple-project ${data.theme}`}>
@@ -53,15 +72,17 @@ export default function ProjectIndex({ data }: { data: ProjectData }) {
         <p className="simple-intro">{data.introZh}<span>{data.introEn}</span></p>
       </header>
 
-      {data.galleries.map((gallery, index) => (
-        <section className="carousel-section" aria-labelledby={`gallery-title-${data.number}-${index}`} key={`${gallery.folder}-${index}`}>
+      {pinnedGalleries.map((gallery, index) => (
+        <section className="carousel-section" aria-labelledby={`gallery-title-${data.number}-${index}`} key={gallery.folder}>
           <div className="simple-section-title">
             <p>圖片集 {String(index + 1).padStart(2, '0')} / GALLERY {String(index + 1).padStart(2, '0')}</p>
             <h2 id={`gallery-title-${data.number}-${index}`}>{gallery.titleZh}<span>{gallery.titleEn}</span></h2>
           </div>
-          <ImageCarousel folder={gallery.folder} title={`${gallery.titleZh} / ${gallery.titleEn}`} />
+          <ImageCarousel slides={gallery.images} title={`${gallery.titleZh} / ${gallery.titleEn}`} />
         </section>
       ))}
+
+      <GalleryBrowser galleries={autoGalleries} projectNumber={data.number} />
 
       {data.sections.length > 0 && (
         <section className="text-section">
@@ -101,7 +122,7 @@ export default function ProjectIndex({ data }: { data: ProjectData }) {
         </section>
       )}
 
-      <footer className="project-footer"><span>{data.taglineZh} / {data.taglineEn}</span><span>專案 {data.number} / PROJECT {data.number} OF 05</span></footer>
+      <footer className="project-footer"><span>{data.taglineZh} / {data.taglineEn}</span><span>專案 {data.number} / PROJECT {data.number}{totalProjects ? ` OF ${String(totalProjects).padStart(2, '0')}` : ''}</span></footer>
     </main>
   );
 }

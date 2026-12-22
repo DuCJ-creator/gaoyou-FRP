@@ -6,11 +6,12 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "vinext dev",
-    "build": "vinext build",
-    "build:pages": "next build",
+    "sync:galleries": "node scripts/sync-galleries.mjs",
+    "dev": "npm run sync:galleries && vinext dev",
+    "build": "npm run sync:galleries && vinext build",
+    "build:pages": "npm run sync:galleries && next build",
     "start": "vinext start",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "npm run sync:galleries && eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
     "next": "16.2.6",
