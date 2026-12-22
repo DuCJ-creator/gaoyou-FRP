@@ -7,8 +7,12 @@
    Presentation only: content, links and gallery sync are unchanged.
    ========================================================================== */
 :root {
-  --ink: #1d2a24;
-  --ink-soft: #43534b;
+  --ink: #2a1f22;
+  --ink-soft: #5c4a4e;
+  --burgundy: #671f30;
+  --burgundy-mid: #571a29;
+  --burgundy-deep: #4a1420;
+  --burgundy-ink: #380f19;
   --paper: #f7f1e1;
   --parchment: #fffaf0;
   --parchment-deep: #f1e4c3;
@@ -32,7 +36,7 @@ body {
   background:
     radial-gradient(70% 42% at 50% -8%, rgba(241, 228, 195, .95), transparent 72%),
     radial-gradient(46% 34% at 104% 22%, rgba(216, 188, 122, .20), transparent 70%),
-    radial-gradient(52% 38% at -6% 78%, rgba(49, 87, 67, .10), transparent 70%),
+    radial-gradient(52% 38% at -6% 78%, rgba(103, 31, 48, .09), transparent 70%),
     var(--paper);
   background-attachment: fixed;
 }
@@ -47,26 +51,26 @@ button { font: inherit; }
 }
 
 /* ==========================================================================
-   Home — deep-green editorial masthead + five solid-colour arched doors.
-   No imagery on the page at all: typography and colour blocks only
-   (public/og.png stays only as the social-preview image).
+   Home — Chung Hsin burgundy editorial masthead + five arched doors.
+   School colours: deep burgundy (#671f30) with academic gold on cream
+   parchment; project accents muted to sit quietly beside the burgundy.
    ========================================================================== */
-.portal-home { min-height: 100svh; color: #17352a; overflow-x: hidden; }
+.portal-home { min-height: 100svh; color: #3d1a24; overflow-x: hidden; }
 
-/* Hero: deep ink-green, gold inner frame, parchment type, generous air */
+/* Hero: Chung Hsin deep burgundy, gold inner frame, parchment type */
 .portal-hero {
   position: relative; isolation: isolate; overflow: hidden;
   background:
-    radial-gradient(58% 90% at 50% -20%, rgba(216, 188, 122, .22), transparent 68%),
-    radial-gradient(40% 60% at 108% 110%, rgba(49, 87, 67, .55), transparent 70%),
-    radial-gradient(40% 60% at -8% 110%, rgba(47, 122, 116, .28), transparent 70%),
-    linear-gradient(178deg, #173528 0%, #12291f 52%, #0d1f17 100%);
+    radial-gradient(58% 90% at 50% -20%, rgba(216, 188, 122, .20), transparent 68%),
+    radial-gradient(42% 62% at 108% 110%, rgba(146, 52, 72, .38), transparent 70%),
+    radial-gradient(42% 62% at -8% 110%, rgba(216, 188, 122, .10), transparent 70%),
+    linear-gradient(178deg, #571a29 0%, #4a1420 54%, #380f19 100%);
   color: #f3e9d2;
 }
 .portal-hero::before {
   content: ""; position: absolute; inset: 18px; z-index: 1; pointer-events: none;
   border: 1px solid rgba(216, 188, 122, .55);
-  box-shadow: inset 0 0 0 5px rgba(13, 31, 23, .55), inset 0 0 0 6px rgba(216, 188, 122, .22);
+  box-shadow: inset 0 0 0 5px rgba(56, 15, 25, .55), inset 0 0 0 6px rgba(216, 188, 122, .22);
 }
 .portal-hero-inner {
   position: relative; z-index: 2;
@@ -100,13 +104,13 @@ button { font: inherit; }
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px;
 }
 .arch-card {
-  --door-color: #234434; --door-accent: #315743;
+  --door-color: #571a29; --door-accent: #671f30;
   position: relative; display: flex; flex-direction: column; text-align: center;
   overflow: hidden; border-radius: 170px 170px 12px 12px;
   border: 1px solid rgba(184, 145, 63, .8);
   background: linear-gradient(178deg, var(--parchment), #f6ecd4);
-  color: #17352a;
-  box-shadow: 0 30px 60px rgba(13, 31, 23, .30), 0 6px 18px rgba(13, 31, 23, .18);
+  color: #3d1a24;
+  box-shadow: 0 30px 60px rgba(56, 15, 25, .30), 0 6px 18px rgba(56, 15, 25, .18);
   animation: riseIn .9s ease both; animation-delay: var(--rise-delay, 0ms);
   transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, opacity .4s ease, border-color .35s ease;
 }
@@ -123,7 +127,7 @@ button { font: inherit; }
 }
 .arch-card:hover, .arch-card:focus-visible {
   outline: none; transform: translateY(-10px); border-color: var(--gold);
-  box-shadow: 0 44px 84px rgba(13, 31, 23, .36), 0 0 0 1px rgba(216,188,122,.55), 0 14px 30px rgba(62,48,24,.20);
+  box-shadow: 0 44px 84px rgba(56, 15, 25, .36), 0 0 0 1px rgba(216,188,122,.55), 0 14px 30px rgba(62,48,24,.20);
 }
 .arch-card:hover::before, .arch-card:focus-visible::before { border-color: rgba(216, 188, 122, .95); box-shadow: inset 0 0 46px rgba(216,188,122,.16); }
 .arch-card:hover::after, .arch-card:focus-visible::after { border-color: rgba(216, 188, 122, .6); }
@@ -145,7 +149,7 @@ button { font: inherit; }
   background: color-mix(in srgb, var(--door-color), black 8%); color: #f3e9d2;
   border: 1px solid rgba(216, 188, 122, .7);
   font-size: 11px; font-weight: 700; letter-spacing: .22em; text-indent: .22em;
-  box-shadow: 0 6px 16px rgba(13,31,23,.25);
+  box-shadow: 0 6px 16px rgba(56,15,25,.28);
 }
 /* 01/05: pale parchment like the watercolour panels, logo small and far
    away in the middle with generous white space — never filling the door */
@@ -174,7 +178,7 @@ button { font: inherit; }
 .arch-label { font-size: 11px; font-weight: 700; letter-spacing: .3em; text-indent: .3em; color: var(--gold-deep); }
 .arch-card strong {
   margin-top: 14px; font-family: var(--serif); font-weight: 700;
-  font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; letter-spacing: .06em; color: #17352a;
+  font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; letter-spacing: .06em; color: var(--burgundy-deep);
   text-wrap: balance;
 }
 .arch-card em {
@@ -189,7 +193,7 @@ button { font: inherit; }
 }
 .arch-card:hover .arch-enter, .arch-card:focus-visible .arch-enter { letter-spacing: .32em; }
 
-.portal-footer { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 52px; text-align: center; color: var(--ink-soft); }
+.portal-footer { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 52px; text-align: center; color: #6b3a44; }
 .portal-footer span { display: block; font-family: var(--serif); font-size: 15px; letter-spacing: .16em; }
 .portal-footer span + span { margin-top: 7px; font-style: italic; font-size: 14px; letter-spacing: .05em; opacity: .85; }
 .portal-footer::before {
@@ -198,9 +202,9 @@ button { font: inherit; }
 }
 
 /* Enter-door transition: chosen arch lifts, the rest recede, light washes in */
-.portal-transition { position: fixed; z-index: 20; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 46%, rgba(251,243,221,.97) 0, rgba(216,188,122,.55) 42%, rgba(18,41,31,.35) 78%, transparent 100%); }
+.portal-transition { position: fixed; z-index: 20; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 46%, rgba(251,243,221,.97) 0, rgba(216,188,122,.55) 42%, rgba(74,20,32,.38) 78%, transparent 100%); }
 .portal-home.is-entering { pointer-events: none; }
-.portal-home.is-entering .arch-card.is-selected { transform: translateY(-14px) scale(1.045); border-color: var(--gold-soft); box-shadow: 0 0 0 2px rgba(216,188,122,.8), 0 50px 100px rgba(13,31,23,.45); }
+.portal-home.is-entering .arch-card.is-selected { transform: translateY(-14px) scale(1.045); border-color: var(--gold-soft); box-shadow: 0 0 0 2px rgba(216,188,122,.8), 0 50px 100px rgba(56,15,25,.45); }
 .portal-home.is-entering .arch-card.is-dimmed { opacity: .28; transform: translateY(10px) scale(.985); }
 .portal-home.is-entering .portal-hero-inner, .portal-home.is-entering .portal-footer { opacity: .35; transition: opacity .5s ease; }
 .portal-home.is-entering .portal-transition { animation: portalFlash .72s cubic-bezier(.2,.75,.2,1) forwards; }
@@ -210,7 +214,7 @@ button { font: inherit; }
    Project pages — one parchment/gold language for all five projects
    ========================================================================== */
 .simple-project {
-  --accent: #315743; --page: #f7f1e1; --text: #1d2a24;
+  --accent: #671f30; --page: #f7f1e1; --text: #2a1f22;
   min-height: 100vh; color: var(--text); font-family: var(--serif);
   background:
     radial-gradient(62% 38% at 50% -6%, rgba(241, 228, 195, .95), transparent 72%),
@@ -219,25 +223,25 @@ button { font: inherit; }
     var(--page);
   background-attachment: fixed;
 }
-.simple-project.theme-vocab { --accent: #96690f; --text: #33270e; }
-.simple-project.theme-stories { --accent: #315743; --text: #123b31; }
-.simple-project.theme-world { --accent: #b95d43; --text: #4d241c; }
-.simple-project.theme-science { --accent: #2f7a74; --text: #173b39; }
-.simple-project.theme-ai { --accent: #3c4478; --text: #23284d; }
+.simple-project.theme-vocab { --accent: #8a5f18; --text: #33270e; }
+.simple-project.theme-stories { --accent: #3a5c49; --text: #1e3329; }
+.simple-project.theme-world { --accent: #7d2a3c; --text: #451623; }
+.simple-project.theme-science { --accent: #35665f; --text: #1c3633; }
+.simple-project.theme-ai { --accent: #454a73; --text: #262a47; }
 
 .simple-nav { width: min(1180px, calc(100% - 40px)); margin: 0 auto; min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 13px; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--gold-soft); border: 1px solid var(--gold); box-shadow: 0 0 0 3px rgba(216,188,122,.30); font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--burgundy-mid); color: var(--gold-soft); border: 1px solid var(--gold); box-shadow: 0 0 0 3px rgba(216,188,122,.30); font-family: var(--serif); font-size: 19px; font-weight: 700; }
 .brand-copy { display: flex; flex-direction: column; gap: 3px; }
-.brand-copy b { font-family: var(--serif); font-size: 16px; letter-spacing: .08em; }
+.brand-copy b { font-family: var(--serif); font-size: 16px; letter-spacing: .08em; color: var(--burgundy-deep); }
 .brand-copy small { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .68; }
 .simple-nav > a:last-child { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,250,240,.75); font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: .04em; transition: border-color .3s ease, background .3s ease, color .3s ease, transform .3s ease; }
 .simple-nav > a:last-child:hover { border-color: var(--gold); background: var(--accent); color: var(--parchment); transform: translateY(-1px); }
 
 .simple-hero { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 48px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px 44px; animation: riseIn .8s ease both; }
-.simple-hero > div > p { margin: 0 0 18px; color: var(--gold-deep); font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .3em; }
-.simple-hero > div > p::after { content: ""; display: block; width: 72px; height: 2px; margin-top: 16px; background: linear-gradient(90deg, var(--gold), transparent); }
-.simple-hero h1 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; line-height: 1.22; letter-spacing: .05em; }
+.simple-hero > div > p { margin: 0 0 18px; color: var(--burgundy); font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .3em; }
+.simple-hero > div > p::after { content: ""; display: block; width: 72px; height: 2px; margin-top: 16px; background: linear-gradient(90deg, var(--burgundy), var(--gold), transparent); }
+.simple-hero h1 { margin: 0; color: var(--burgundy-deep); font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; line-height: 1.22; letter-spacing: .05em; }
 .simple-hero > div > span { display: block; margin-top: 12px; color: var(--accent); font-style: italic; font-weight: 700; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
 .simple-intro { max-width: 760px; margin: 0; font-size: 16.5px; line-height: 1.9; color: color-mix(in srgb, var(--text), transparent 14%); }
 .simple-intro span { display: block; margin-top: 10px; font-size: .94em; font-style: italic; opacity: .88; }
@@ -250,7 +254,7 @@ button { font: inherit; }
 
 /* Section titles */
 .simple-section-title { margin-bottom: 28px; }
-.simple-section-title > p { margin: 0 0 14px; color: var(--gold-deep); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .3em; }
+.simple-section-title > p { margin: 0 0 14px; color: var(--burgundy); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .3em; }
 .simple-section-title h2, .text-section h2 { margin: 0 0 20px; font-size: clamp(25px, 2.9vw, 36px); font-weight: 700; line-height: 1.3; letter-spacing: .04em; text-wrap: balance; }
 .simple-section-title h2 span, .text-section h2 span { display: block; margin-top: 8px; color: var(--accent); font-style: italic; font-weight: 700; font-size: clamp(30px, 4vw, 50px); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
 
@@ -263,14 +267,14 @@ button { font: inherit; }
   animation: riseIn .8s ease both;
 }
 .carousel-section .simple-section-title { width: min(720px, 100%); margin: 0 auto 26px; text-align: center; }
-.carousel-section .simple-section-title > p::after { content: ""; display: block; width: 56px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.carousel-section .simple-section-title > p::after { content: ""; display: block; width: 56px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--burgundy), var(--gold), transparent); }
 .carousel { width: fit-content; max-width: 100%; margin: 0 auto; }
 .carousel-empty { min-height: 420px; display: grid; place-items: center; align-content: center; text-align: center; border: 1px dashed var(--line); border-radius: 6px; background: rgba(255,253,246,.7); }
 .carousel-empty span { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .2em; opacity: .55; }
 .carousel-empty p { max-width: 440px; margin: 16px 22px 0; font-size: 16px; line-height: 1.85; opacity: .8; }
 .carousel-stage { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; padding: 15px; overflow: hidden; border: 1px solid rgba(184,145,63,.55); border-radius: 5px; background: #fffdf6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 16px 38px rgba(62,48,24,.18); }
 .carousel-stage img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(72vh, 720px); object-fit: contain; border-radius: 3px; }
-.carousel-stage p { position: absolute; left: 27px; bottom: 27px; margin: 0; padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--text), transparent 10%); color: var(--gold-soft); border: 1px solid rgba(216,188,122,.55); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+.carousel-stage p { position: absolute; left: 27px; bottom: 27px; margin: 0; padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--burgundy-deep), transparent 8%); color: var(--gold-soft); border: 1px solid rgba(216,188,122,.55); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
 .carousel-controls { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin-top: 16px; }
 .carousel-controls > button, .gallery-picker > button { width: 48px; height: 48px; border: 1px solid var(--gold); border-radius: 50%; background: var(--parchment); color: var(--accent); font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px rgba(62,48,24,.14); transition: background .3s ease, color .3s ease, transform .3s ease; }
 .carousel-controls > button:hover, .gallery-picker > button:hover { background: var(--accent); color: var(--parchment); transform: translateY(-2px); }
@@ -294,7 +298,7 @@ button { font: inherit; }
 /* Text sections */
 .text-section { width: min(920px, calc(100% - 40px)); margin: 0 auto; padding: 84px 0 76px; counter-reset: article; }
 .text-section article { position: relative; padding-left: 46px; border-left: 1px solid var(--line); }
-.text-section article::before { counter-increment: article; content: counter(article, decimal-leading-zero); position: absolute; left: 12px; top: 6px; padding: 4px 0; background: var(--page); color: var(--gold-deep); font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: .14em; writing-mode: vertical-rl; }
+.text-section article::before { counter-increment: article; content: counter(article, decimal-leading-zero); position: absolute; left: 12px; top: 6px; padding: 4px 0; background: var(--page); color: var(--burgundy); font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: .14em; writing-mode: vertical-rl; }
 .text-section article + article { margin-top: 64px; }
 .text-section p { margin: 0; font-size: 17.5px; line-height: 1.95; color: color-mix(in srgb, var(--text), transparent 10%); white-space: pre-line; }
 .text-section p span { display: block; margin-top: 14px; font-size: .94em; font-style: italic; opacity: .88; }
@@ -311,7 +315,7 @@ button { font: inherit; }
 .link-section { width: min(920px, calc(100% - 40px)); margin: 0 auto 92px; display: flex; flex-wrap: wrap; gap: 14px; }
 .link-section a { padding: 14px 22px; border: 1px solid var(--gold); border-radius: 8px; background: var(--parchment); font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: .03em; box-shadow: 0 8px 20px rgba(62,48,24,.10); transition: background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease; }
 .link-section a:hover { background: var(--accent); color: var(--parchment); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-.project-footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 46px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; font-size: 14px; letter-spacing: .08em; color: var(--ink-soft); }
+.project-footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 46px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; font-size: 14px; letter-spacing: .08em; color: #6b3a44; }
 
 
 /* Desktop: the whole home page on one screen, no scrolling — made to be

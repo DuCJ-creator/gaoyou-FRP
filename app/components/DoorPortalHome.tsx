@@ -23,17 +23,17 @@ import logoGold from '../assets/logo-gold.png';
  * here (design, not content).
  */
 const doorDesign: Record<string, { color: string; accent: string; cover?: typeof coverG7; logo?: typeof logoIvocab; chip?: string; focus?: string }> = {
-  ivocab: { color: '#6e4f14', accent: '#96690f', logo: logoIvocab, chip: '單字 · WORDS' },
-  stories: { color: '#234434', accent: '#315743', cover: coverG7, chip: 'G7 · 啟程 WANDER', focus: '38% 42%' },
-  world: { color: '#7a3b2c', accent: '#a34a33', cover: coverG8, chip: 'G8 · 拓展 EXPLORE', focus: '42% 42%' },
-  science: { color: '#1f5751', accent: '#2f7a74', cover: coverG9, chip: 'G9 · 探究 DISCOVER', focus: '56% 38%' },
-  'ai-writing': { color: '#2c3358', accent: '#3c4478', logo: logoAiWriting, chip: '寫作 · WRITE' },
+  ivocab: { color: '#5f4517', accent: '#8a5f18', logo: logoIvocab, chip: '單字 · WORDS' },
+  stories: { color: '#2c4638', accent: '#3a5c49', cover: coverG7, chip: 'G7 · 啟程 WANDER', focus: '38% 42%' },
+  world: { color: '#671f30', accent: '#7d2a3c', cover: coverG8, chip: 'G8 · 拓展 EXPLORE', focus: '42% 42%' },
+  science: { color: '#27514d', accent: '#35665f', cover: coverG9, chip: 'G9 · 探究 DISCOVER', focus: '56% 38%' },
+  'ai-writing': { color: '#33365a', accent: '#454a73', logo: logoAiWriting, chip: '寫作 · WRITE' },
 };
 
 const projects = manifest.projects.map((project) => ({
   ...project,
-  color: doorDesign[project.slug]?.color ?? '#234434',
-  accent: doorDesign[project.slug]?.accent ?? '#315743',
+  color: doorDesign[project.slug]?.color ?? '#571a29',
+  accent: doorDesign[project.slug]?.accent ?? '#671f30',
   cover: doorDesign[project.slug]?.cover,
   logo: doorDesign[project.slug]?.logo,
   chip: doorDesign[project.slug]?.chip,
