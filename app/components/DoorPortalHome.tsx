@@ -5,25 +5,38 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import manifest from '../generated/projects.json';
+import coverG7 from '../assets/cover-g7.jpg';
+import coverG8 from '../assets/cover-g8.jpg';
+import coverG9 from '../assets/cover-g9.jpg';
+import logoIvocab from '../assets/logo-ivocab.png';
+import logoAiWriting from '../assets/logo-ai-writing.png';
 
 /**
- * Project names/numbers come from each app/projects/<slug>/data.json via
- * scripts/sync-galleries.mjs, so editing a title there updates the home
- * page on the next build. Only the door position/colour (artwork layout)
- * is fixed here.
+ * Editorial home page: deep-green masthead, then five arched "door" cards
+ * straddling the hero boundary, all on one skeleton so nothing jars.
+ * Projects 02–04 carry the calm CHHS watercolour covers (lots of white
+ * space, the two students from behind); 01 and 05 carry their project logo small and far
+ * away on a pale parchment panel, lots of white space around it. The lower title block is
+ * identical on all five. Project names/numbers come from each data.json
+ * via scripts/sync-galleries.mjs; only colour/cover per project is fixed
+ * here (design, not content).
  */
-const doorDesign: Record<string, { x: number; color: string }> = {
-  ivocab: { x: 11.5, color: '#dda11f' },
-  stories: { x: 30.5, color: '#b85838' },
-  world: { x: 50.5, color: '#718f5f' },
-  science: { x: 70, color: '#287a87' },
-  'ai-writing': { x: 89, color: '#303d74' },
+const doorDesign: Record<string, { color: string; accent: string; cover?: typeof coverG7; logo?: typeof logoIvocab; chip?: string; focus?: string }> = {
+  ivocab: { color: '#6e4f14', accent: '#96690f', logo: logoIvocab, chip: '單字 · WORDS' },
+  stories: { color: '#234434', accent: '#315743', cover: coverG7, chip: 'G7 · 啟程 WANDER', focus: '38% 42%' },
+  world: { color: '#7a3b2c', accent: '#a34a33', cover: coverG8, chip: 'G8 · 拓展 EXPLORE', focus: '42% 42%' },
+  science: { color: '#1f5751', accent: '#2f7a74', cover: coverG9, chip: 'G9 · 探究 DISCOVER', focus: '56% 38%' },
+  'ai-writing': { color: '#2c3358', accent: '#3c4478', logo: logoAiWriting, chip: '寫作 · WRITE' },
 };
 
-const projects = manifest.projects.map((project, index, all) => ({
+const projects = manifest.projects.map((project) => ({
   ...project,
-  x: doorDesign[project.slug]?.x ?? ((index + 0.5) / all.length) * 100,
-  color: doorDesign[project.slug]?.color ?? '#5d6863',
+  color: doorDesign[project.slug]?.color ?? '#234434',
+  accent: doorDesign[project.slug]?.accent ?? '#315743',
+  cover: doorDesign[project.slug]?.cover,
+  logo: doorDesign[project.slug]?.logo,
+  chip: doorDesign[project.slug]?.chip,
+  focus: doorDesign[project.slug]?.focus ?? '50% 50%',
 }));
 
 export default function DoorPortalHome() {
@@ -46,58 +59,57 @@ export default function DoorPortalHome() {
       return;
     }
     setActive(index);
-    timer.current = window.setTimeout(() => window.location.assign(`${basePath}${projects[index].href}/`), 950);
+    timer.current = window.setTimeout(() => window.location.assign(`${basePath}${projects[index].href}/`), 720);
   };
 
   const activeProject = active === null ? null : projects[active];
-  const transitionStyle = activeProject ? ({ '--portal-x': `${activeProject.x}%`, '--portal-color': activeProject.color } as CSSProperties) : undefined;
 
   return (
-    <main className={`portal-home ${active !== null ? 'is-entering' : ''}`} style={transitionStyle}>
-      <h1 className="sr-only">忠信雙語教案特色課程 / Signature Bi-Lingual Courses @ FRP CHHS</h1>
-      <header className="portal-masthead">
-        <p className="portal-eyebrow">忠信學校附設初中階段 · FRP 雙語教案</p>
-        <div className="portal-rule" aria-hidden="true"><i /></div>
-        <p className="portal-subtitle">五種探索，打開學習的五扇門</p>
+    <main className={`portal-home ${active !== null ? 'is-entering' : ''}`}>
+      <header className="portal-hero">
+        <div className="portal-hero-inner">
+          <p className="portal-eyebrow">忠信學校附設初中階段 · FRP 雙語教案</p>
+          <h1 className="portal-title">忠信雙語教案特色課程</h1>
+          <p className="portal-english">Signature Bi-Lingual Courses @ FRP CHHS</p>
+          <div className="portal-rule" aria-hidden="true"><i /></div>
+          <p className="portal-subtitle">五種探索，打開學習的五扇門</p>
+        </div>
       </header>
 
-      <section className="portal-scene" aria-label="選擇一扇門進入特色課程 / Choose a door to enter a signature course">
-        <div className="portal-stage">
-          {/* The supplied social-preview artwork is used as the interactive home scene. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="portal-artwork" src={`${basePath}/og.png`} alt="五條彩色道路通往五扇學習之門 / Five colorful paths leading to five doors of learning" />
-          <div className="portal-light" aria-hidden="true" />
-          {projects.map((project, index) => (
-            <a
-              className={`portal-door ${active === index ? 'is-selected' : ''}`}
-              href={`${basePath}${project.href}/`}
-              key={project.number}
-              onClick={(event) => enterDoor(event, index)}
-              style={{ '--door-x': `${project.x}%`, '--door-color': project.color } as CSSProperties}
-              aria-label={`進入${project.title} / Enter ${project.english}`}
-            >
-              <span>{project.title} / {project.english}</span>
-            </a>
-          ))}
-        </div>
-
-        <nav className="portal-links" aria-label="特色課程入口 / Signature course entrances">
-          {projects.map((project, index) => (
-            <a
-              href={`${basePath}${project.href}/`}
-              key={project.number}
-              onClick={(event) => enterDoor(event, index)}
-              style={{ '--door-color': project.color } as CSSProperties}
-              className={active === index ? 'is-selected' : ''}
-            >
-              <span>專案 {project.number} / PROJECT {project.number}</span>
+      <nav className="portal-arches" aria-label="特色課程入口 / Signature course entrances">
+        {projects.map((project, index) => (
+          <a
+            key={project.number}
+            href={`${basePath}${project.href}/`}
+            onClick={(event) => enterDoor(event, index)}
+            style={{ '--door-color': project.color, '--door-accent': project.accent, '--rise-delay': `${index * 90}ms` } as CSSProperties}
+            className={`arch-card ${active === index ? 'is-selected' : ''} ${active !== null && active !== index ? 'is-dimmed' : ''}`}
+            aria-label={`進入${project.title} / Enter ${project.english}`}
+          >
+            <span className={`arch-media ${project.cover ? 'has-cover' : 'has-logo'}`} aria-hidden="true">
+              {project.cover ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.cover.src} alt="" style={{ objectPosition: project.focus }} />
+                  <span className="arch-chip">{project.chip}</span>
+                </>
+              ) : (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="arch-logo" src={project.logo?.src} alt="" />
+                  <span className="arch-chip">{project.chip}</span>
+                </>
+              )}
+            </span>
+            <span className="arch-body">
+              <span className="arch-label">專案 {project.number} / PROJECT {project.number}</span>
               <strong>{project.title}</strong>
               <em>{project.english}</em>
-              <i aria-hidden="true">進入 / ENTER →</i>
-            </a>
-          ))}
-        </nav>
-      </section>
+              <i className="arch-enter" aria-hidden="true">進入 / ENTER →</i>
+            </span>
+          </a>
+        ))}
+      </nav>
 
       <footer className="portal-footer">
         <span>選擇一扇門，沿著路徑進入課程。</span>
