@@ -14,9 +14,11 @@
     "altEn": "To Wander in Stories project logo"
   },
   "galleries": [
-    { "titleZh": "精彩故事", "titleEn": "Wonderful Stories", "folder": "images/stories/collection" },
     { "titleZh": "燕麥大冒險", "titleEn": "Oaty's Adventure", "folder": "images/stories/oaty" }
   ],
+  "pinnedLabelZh": "活動照片",
+  "pinnedLabelEn": "Activity Photos",
+  "hiddenGalleries": ["images/stories/collection"],
   "embeds": [
     { "titleZh": "故事線上互動圖表", "titleEn": "Story Reading Chart Online", "url": "https://ducj-creator.github.io/iVocab-Self-Practice/storychart.html" },
     { "titleZh": "活動課程————燕麥大冒險", "titleEn": "Project-based Course--- Oaty's Adventure", "url": "https://ducj-creator.github.io/events/pbl/story/oats.html" },

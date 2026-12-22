@@ -9,9 +9,8 @@
   "theme": "theme-science",
   "symbol": "✦",
   "logo": { "src": "/logos/science.png", "altZh": "共舞科學園專案標誌", "altEn": "To Dance with Science project logo" },
-  "galleries": [
-    { "titleZh": "科學閱讀", "titleEn": "Science Reading", "folder": "images/science/reading" }
-  ],
+  "galleries": [],
+  "hiddenGalleries": ["images/science/reading"],
   "embeds": [
     { "titleZh": "科學探索地圖", "titleEn": "Science Exploration Map", "url": "https://ducj-creator.github.io/iVocab-Self-Practice/Junior2000ns.html" },
     { "titleZh": "會考2000單科學字彙護照", "titleEn": "Junior2000 Natural Science Vocab Passport", "url": "https://ducj-creator.github.io/CAP2000.html" },

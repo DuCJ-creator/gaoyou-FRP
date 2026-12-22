@@ -17,6 +17,9 @@ export type ProjectData = {
   /** Optional: pin a folder to the top with a custom title. All other
    *  folders under images/<project>/ are auto-discovered at build time. */
   galleries?: { titleZh: string; titleEn: string; folder: string }[];
+  /** Eyebrow label for the pinned galleries (e.g. 活動照片 / Activity Photos). */
+  pinnedLabelZh?: string;
+  pinnedLabelEn?: string;
   embeds: { titleZh: string; titleEn: string; url: string }[];
   sections: { titleZh: string; titleEn: string; textZh: string; textEn: string }[];
   youtube: { titleZh: string; titleEn: string; url: string }[];
@@ -72,17 +75,17 @@ export default function ProjectIndex({
         <p className="simple-intro">{data.introZh}<span>{data.introEn}</span></p>
       </header>
 
+      <GalleryBrowser galleries={autoGalleries} projectNumber={data.number} />
+
       {pinnedGalleries.map((gallery, index) => (
         <section className="carousel-section" aria-labelledby={`gallery-title-${data.number}-${index}`} key={gallery.folder}>
           <div className="simple-section-title">
-            <p>圖片集 {String(index + 1).padStart(2, '0')} / GALLERY {String(index + 1).padStart(2, '0')}</p>
+            <p>{data.pinnedLabelZh ?? '圖片集'} {String(index + 1).padStart(2, '0')} / {(data.pinnedLabelEn ?? 'Gallery').toUpperCase()} {String(index + 1).padStart(2, '0')}</p>
             <h2 id={`gallery-title-${data.number}-${index}`}>{gallery.titleZh}<span>{gallery.titleEn}</span></h2>
           </div>
           <ImageCarousel slides={gallery.images} title={`${gallery.titleZh} / ${gallery.titleEn}`} />
         </section>
       ))}
-
-      <GalleryBrowser galleries={autoGalleries} projectNumber={data.number} />
 
       {data.sections.length > 0 && (
         <section className="text-section">

@@ -153,6 +153,11 @@ for (const slug of slugs) {
     titleEn: gallery.titleEn,
   }));
   const pinnedFolders = new Set(pinned.map((gallery) => gallery.folder));
+  // Folders listed in data.json "hiddenGalleries" stay in the repo but are
+  // not shown on the page and are not auto-discovered either.
+  const hiddenFolders = new Set(
+    (data.hiddenGalleries ?? []).map((folder) => String(folder).replace(/^\/+|\/+$/g, '')),
+  );
 
   const galleries = [];
   for (const pin of pinned) {
@@ -169,7 +174,7 @@ for (const slug of slugs) {
   const autoNames = listDir(projectImagesDir)
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .filter((name) => !pinnedFolders.has(`images/${slug}/${name}`))
+    .filter((name) => !pinnedFolders.has(`images/${slug}/${name}`) && !hiddenFolders.has(`images/${slug}/${name}`))
     .sort(natural);
   // Images dropped directly into images/<slug>/ form one "Latest Images" set.
   const hasRootImages = listDir(projectImagesDir).some(
