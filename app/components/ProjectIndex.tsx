@@ -20,6 +20,10 @@ export type ProjectData = {
   /** Eyebrow label for the pinned galleries (e.g. 活動照片 / Activity Photos). */
   pinnedLabelZh?: string;
   pinnedLabelEn?: string;
+  /** When set, the online picture book is embedded where the auto-synced
+   *  gallery used to be, and the auto gallery is not shown (its images
+   *  duplicate the picture book). */
+  pictureBook?: { titleZh: string; titleEn: string; url: string };
   embeds: { titleZh: string; titleEn: string; url: string }[];
   sections: { titleZh: string; titleEn: string; textZh: string; textEn: string }[];
   youtube: { titleZh: string; titleEn: string; url: string }[];
@@ -75,7 +79,20 @@ export default function ProjectIndex({
         <p className="simple-intro">{data.introZh}<span>{data.introEn}</span></p>
       </header>
 
-      <GalleryBrowser galleries={autoGalleries} projectNumber={data.number} />
+      {data.pictureBook ? (
+        <section className="embed-section" aria-labelledby={`picture-book-title-${data.number}`}>
+          <div className="simple-section-title">
+            <p>線上繪本 / ONLINE PICTURE BOOK</p>
+            <h2 id={`picture-book-title-${data.number}`}>{data.pictureBook.titleZh}<span>{data.pictureBook.titleEn}</span></h2>
+          </div>
+          <div className="embed-frame">
+            <iframe src={data.pictureBook.url} title={`${data.pictureBook.titleZh} / ${data.pictureBook.titleEn}`} loading="lazy" allowFullScreen sandbox="allow-forms allow-popups allow-presentation allow-same-origin allow-scripts" />
+            <a href={data.pictureBook.url} target="_blank" rel="noreferrer">無法顯示？另開頁面 / Open in a new tab ↗</a>
+          </div>
+        </section>
+      ) : (
+        <GalleryBrowser galleries={autoGalleries} projectNumber={data.number} />
+      )}
 
       {pinnedGalleries.map((gallery, index) => (
         <section className="carousel-section" aria-labelledby={`gallery-title-${data.number}-${index}`} key={gallery.folder}>

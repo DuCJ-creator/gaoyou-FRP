@@ -40,11 +40,10 @@
   }
 ],
   "youtube": [],
-  "links": [
-  {
-    "labelZh": "線上繪本",
-    "labelEn": "Online Picture Book",
+  "links": [],
+  "pictureBook": {
+    "titleZh": "線上繪本",
+    "titleEn": "Online Picture Book",
     "url": "https://ivocabreader-illustration-2026.ducj.workers.dev/L2/"
   }
-]
 }
