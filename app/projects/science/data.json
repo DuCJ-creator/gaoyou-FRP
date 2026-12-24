@@ -42,5 +42,11 @@
     "titleEn": "Recycle Project",
     "url": "https://youtu.be/9LLB-RdWSMc"
   }],
-  "links": []
+  "links": [
+  {
+    "labelZh": "線上繪本",
+    "labelEn": "Online Picture Book",
+    "url": "https://ivocabreader-illustration-2026.ducj.workers.dev/Junior2000/"
+  }
+]
 }
