@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import GalleryBrowser from './GalleryBrowser';
 import ImageCarousel from './ImageCarousel';
 import type { Gallery } from './galleries';
@@ -55,11 +54,11 @@ export default function ProjectIndex({
   return (
     <main className={`simple-project ${data.theme}`}>
       <nav className="simple-nav">
-        <Link className="brand" href="/">
+        <a className="brand" href={`${basePath}/`}>
           <span className="brand-mark">忠</span>
           <span className="brand-copy"><b>忠信FRP雙語教案特色課程</b><small>Signature Bi-Lingual Courses @ FRP CHHS</small></span>
-        </Link>
-        <Link href="/">回到五個專案 / All Projects</Link>
+        </a>
+        <a href={`${basePath}/`}>回到五個專案 / All Projects</a>
       </nav>
 
       <header className="simple-hero">
